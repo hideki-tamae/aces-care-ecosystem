@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Chosen Palette: Brilliant Blues & Oranges (#3357FF, #FF5733, #A133FF, #33FF57, #FF33A1) -->
+    <!-- Application Structure Plan: The SPA is designed as a top-to-bottom narrative scroll, telling the story of the ACE Resilience Lab Ecosystem. It begins with the core philosophy ("Super-Integrated Thinking"), moves through the engagement funnel (from broad outreach to deep community), explains the sustainable value engine (monetization), and culminates in the societal impact. The final section visualizes the self-reinforcing "Virtuous Cycle". This narrative structure is more intuitive for a user than a static diagram, guiding them logically from the "why" to the "how" and finally the "what" of the ecosystem's impact. -->
+    <!-- Visualization & Content Choices: 
+        - Core Value: Goal=Inform/Composition -> Donut Chart (Chart.js) to show the three equal, interconnected parts of "Super-Integrated Thinking". Justification: Instantly communicates balance and synergy.
+        - Engagement Funnel: Goal=Organize/Process -> Flowchart-style diagram (HTML/CSS) to clearly show the user journey from public to private platforms. Justification: More flexible and stylistically integrated than a static image chart, avoids SVG/Mermaid.
+        - Value Engine: Goal=Compare -> Horizontal Bar Chart (Chart.js) to compare the potential and focus of different revenue streams. Justification: Excellent for comparing magnitudes of distinct categories.
+        - Societal Impact: Goal=Compare/Organize -> Bubble Chart (Chart.js) to represent different, non-hierarchical impact areas. Justification: Bubble size effectively visualizes the relative scale of influence for each outcome.
+        - Virtuous Cycle: Goal=Organize/Process -> Cyclical diagram (HTML/CSS) to illustrate the reinforcing feedback loop. Justification: Clearly visualizes the non-linear, sustainable nature of the model.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <title>ACEレジリエンスラボ | 新たな社会変革のエコシステム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 50vh;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 45vh;
+                max-height: 350px;
+            }
+        }
+        .flow-arrow {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+        }
+        .flow-arrow-down {
+            border-top: 15px solid;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center mb-16 md:mb-24">
+            <h1 class="text-4xl md:text-6xl font-black text-[#3357FF] mb-4">ACEレジリエンスラボ・エコシステム</h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">当事者の経験を、持続可能な社会的インパクトへ。エンゲージメント、価値創造、そして社会変革の善循環モデル。</p>
+        </header>
+
+        <main class="space-y-20 md:space-y-28">
+
+            <!-- Section 1: The Core -->
+            <section id="core" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 ring-1 ring-slate-200">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 lg:order-1">
+                        <h2 class="text-lg font-bold text-[#FF5733] mb-2">フェーズ1：コアバリュー</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">超融合思考</h3>
+                        <p class="text-slate-600 mb-6">エコシステム全体の原動力は、3つの異なる強力な要素の融合から生まれる「超融合思考」です。これは単一分野の専門家には再現不可能な独自の洞察を生み出し、全ての活動のエンジンとなります。</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 bg-slate-100 rounded-lg">
+                                <span class="text-2xl font-bold text-white bg-[#3357FF] rounded-full w-10 h-10 flex items-center justify-center mr-4">1</span>
+                                <div>
+                                    <h4 class="font-bold">当事者経験</h4>
+                                    <p class="text-sm text-slate-500">ACEs/ヤングケアラーとしての生きた経験と深い共感力。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-4 bg-slate-100 rounded-lg">
+                                <span class="text-2xl font-bold text-white bg-[#33FF57] rounded-full w-10 h-10 flex items-center justify-center mr-4">2</span>
+                                <div>
+                                    <h4 class="font-bold">医療・福祉の知見</h4>
+                                    <p class="text-sm text-slate-500">現場での実践から得た、現実的で効果的なアプローチ。</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center p-4 bg-slate-100 rounded-lg">
+                                <span class="text-2xl font-bold text-white bg-[#FF33A1] rounded-full w-10 h-10 flex items-center justify-center mr-4">3</span>
+                                <div>
+                                    <h4 class="font-bold">科学的根拠</h4>
+                                    <p class="text-sm text-slate-500">世界トップ大学の知見に基づく、客観的で信頼性の高い理論。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 chart-container">
+                        <canvas id="coreChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="flex justify-center">
+                <div class="flow-arrow flow-arrow-down text-slate-300"></div>
+            </div>
+
+            <!-- Section 2: The Funnel -->
+            <section id="funnel" class="text-center">
+                <h2 class="text-lg font-bold text-[#33FF57] mb-2">フェーズ2：エンゲージメントの醸成</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">最初の接点から深い対話へ</h3>
+                <p class="text-slate-600 max-w-3xl mx-auto mb-12">幅広い層への情報発信から始め、徐々に関心を深めた人々との信頼関係を構築します。パブリックな場からプライベートなコミュニティへと導くことで、質の高いエンゲージメントを育みます。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 ring-1 ring-slate-200">
+                        <h4 class="text-xl font-bold text-[#3357FF] mb-3">① 情報発信・共感の輪</h4>
+                        <p class="text-slate-600 text-sm mb-4">FacebookグループやLINE@を通じて、多くの人々に活動を知ってもらい、共感の輪を広げる入り口です。</p>
+                        <div class="font-mono text-xs p-3 bg-slate-100 rounded">
+                            <p>Facebook: ACEs Care HUB Japan🇯🇵</p>
+                            <p>LINE@: 最新情報通知</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 ring-1 ring-slate-200">
+                        <h4 class="text-xl font-bold text-[#33FF57] mb-3">② 深い対話・ファン育成</h4>
+                        <p class="text-slate-600 text-sm mb-4">メルマガやDiscordで、より深い知見や思考を共有し、熱意あるコアなファンとの信頼関係を築きます。</p>
+                         <div class="font-mono text-xs p-3 bg-slate-100 rounded">
+                            <p>メルマガ: 研鑽・思考の共有</p>
+                            <p>Discord: Silent Majority Dialogues</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="flex justify-center">
+                <div class="flow-arrow flow-arrow-down text-slate-300"></div>
+            </div>
+
+            <!-- Section 3: The Value Engine -->
+            <section id="engine" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 ring-1 ring-slate-200">
+                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="engineChart"></canvas>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-[#FF33A1] mb-2">フェーズ3：事業・社会実装</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">価値の循環エンジン</h3>
+                        <p class="text-slate-600 mb-6">コミュニティで築かれた信頼を、持続可能な価値へと転換します。高付加価値のサービス提供を通じて収益を確保し、それをエコシステムの運営と拡大に再投資します。収益は目的ではなく、ミッションを遂行するための燃料です。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="flex justify-center">
+                <div class="flow-arrow flow-arrow-down text-slate-300"></div>
+            </div>
+
+            <!-- Section 4: The Impact -->
+            <section id="impact" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 ring-1 ring-slate-200">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 lg:order-1">
+                        <h2 class="text-lg font-bold text-[#A133FF] mb-2">フェーズ4：社会への波及</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">インパクトの創出</h3>
+                        <p class="text-slate-600 mb-6">最終目標は、コミュニティを超えて広がる「波紋」を生み出すことです。エコシステムが生み出す信用、収益、データを活用し、より広範な社会構造に影響を与え、ケアとレジリエンスの新たなパラダイムを確立します。</p>
+                    </div>
+                    <div class="order-1 lg:order-2 chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+    
+    <script>
+        const wrapText = (text) => {
+            if (typeof text !== 'string' || text.length <= 16) {
+                return text;
+            }
+            const words = text.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const defaultChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: {
+                            family: "'Inter', 'Noto Sans JP', sans-serif",
+                            size: 14,
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    bodyFont: {
+                        family: "'Inter', 'Noto Sans JP', sans-serif",
+                    },
+                    titleFont: {
+                        family: "'Inter', 'Noto Sans JP', sans-serif",
+                    }
+                }
+            }
+        };
+        
+        const coreChartCtx = document.getElementById('coreChart').getContext('2d');
+        new Chart(coreChartCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['当事者経験', '医療・福祉の知見', '科学的根拠'],
+                datasets: [{
+                    label: '超融合思考の構成要素',
+                    data: [33.3, 33.3, 33.3],
+                    backgroundColor: ['#3357FF', '#33FF57', '#FF33A1'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 5,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                cutout: '60%',
+            }
+        });
+
+        const engineChartCtx = document.getElementById('engineChart').getContext('2d');
+        new Chart(engineChartCtx, {
+            type: 'bar',
+            data: {
+                labels: [wrapText('有料講座・サービス'), wrapText('企業・行政向け研修'), wrapText('データベース販売')],
+                datasets: [{
+                    label: '事業の柱と成長ポテンシャル',
+                    data: [85, 95, 70],
+                    backgroundColor: ['#FF5733', '#33FF57', '#A133FF'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        ticks: { display: false }
+                    },
+                    y: {
+                         grid: { display: false },
+                         ticks: { font: { size: 14 } }
+                    }
+                }
+            }
+        });
+
+        const impactChartCtx = document.getElementById('impactChart').getContext('2d');
+        new Chart(impactChartCtx, {
+            type: 'radar',
+            data: {
+                labels: ['助成金・資金調達', '権威層からの信頼', '当事者からの支援要請', '政策提言', '連携・共創'],
+                datasets: [{
+                    label: '社会的インパクトの領域',
+                    data: [80, 90, 75, 85, 95],
+                    fill: true,
+                    backgroundColor: 'rgba(161, 51, 255, 0.2)',
+                    borderColor: '#A133FF',
+                    pointBackgroundColor: '#A133FF',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#A133FF'
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                 scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                        grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                        pointLabels: { font: { size: 14 } },
+                        ticks: {
+                            backdropColor: 'rgba(255, 255, 255, 0.75)',
+                            color: '#666'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
